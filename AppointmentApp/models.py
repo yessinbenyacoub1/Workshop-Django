@@ -15,7 +15,7 @@ class Appointment(models.Model):
         'AccountApp.Doctor',
         on_delete=models.CASCADE,
         related_name='appointments',
-        verbose_name="Médecin",
+        verbose_name="Medecin",
     )
     patient = models.ForeignKey(
         'AccountApp.Patient',

@@ -3,7 +3,14 @@ from django.contrib.auth.admin import UserAdmin
 
 from .models import Doctor, Patient, Specialty, User
 
-admin.site.register(User, UserAdmin)
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ("Informations personnelles", {
+            "fields": ("first_name", "last_name", "email"),
+        }),
+    )
 
 
 @admin.register(Specialty)
@@ -14,9 +21,19 @@ class SpecialtyAdmin(admin.ModelAdmin):
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
-    list_display = ('license_number', 'last_name', 'first_name', 'email', 'phone')
-    search_fields = ('license_number', 'last_name', 'first_name')
-    filter_horizontal = ('specialties',)
+    list_display = ('username', 'license_number')
+    search_fields = ('phone', 'license_number')
+    list_filter = ('username',)
+    ordering = ('license_number',)
+
+    fieldsets = (
+        ("Compte", {
+            "fields": ("username", "first_name", "last_name", "email"),
+        }),
+        ("Médecin", {
+            "fields": ("license_number", "phone"),
+        }),
+    )
 
     def get_readonly_fields(self, request, obj=None):
         if obj:
@@ -27,7 +44,16 @@ class DoctorAdmin(admin.ModelAdmin):
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
     list_display = ('national_id', 'last_name', 'first_name', 'phone', 'birth_date')
-    search_fields = ('national_id', 'last_name', 'first_name')
+    search_fields = ('national_id', 'last_name', 'first_name', 'phone')
+
+    fieldsets = (
+        ("Compte", {
+            "fields": ("username", "first_name", "last_name", "email"),
+        }),
+        ("Patient", {
+            "fields": ("national_id", "phone", "birth_date"),
+        }),
+    )
 
     def get_readonly_fields(self, request, obj=None):
         if obj:

@@ -36,7 +36,7 @@ class Specialty(models.Model):
 
     class Meta:
         verbose_name = "Spécialité"
-        verbose_name_plural = "Spécialités"
+        verbose_name_plural = "Specialities"
         ordering = ['name']
 
     def __str__(self):
@@ -64,8 +64,8 @@ class Doctor(User):
     )
 
     class Meta:
-        verbose_name = "Médecin"
-        verbose_name_plural = "Médecins"
+        verbose_name = "Doctor"
+        verbose_name_plural = "Doctors"
 
     def __str__(self):
         return f"Dr {self.first_name} {self.last_name}"
