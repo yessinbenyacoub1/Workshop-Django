@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
+from AppointmentApp.admin import AppointmentInline
 from .models import Doctor, Patient, Specialty, User
 
 
@@ -54,6 +55,8 @@ class PatientAdmin(admin.ModelAdmin):
             "fields": ("national_id", "phone", "birth_date"),
         }),
     )
+
+    inlines = [AppointmentInline]
 
     def get_readonly_fields(self, request, obj=None):
         if obj:
